@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hải Đăng Shop - Thời trang Hiện đại</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Link tới file CSS bên ngoài -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container">
+            <div class="header-logo">
+                <a href="#" id="logo-link">Hải Đăng Shop</a>
+            </div>
+
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="#" class="nav-new" id="nav-new">NEW</a></li>
+                    <li><a href="#" id="nav-nam">NAM</a></li>
+                    <li><a href="#" id="nav-nu">NỮ</a></li>
+                    <li>
+                        <a href="#" class="nav-sale" id="nav-sale">
+                            SALE
+                            <span class="sale-tag">-50%</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="header-right">
+                <div class="header-search-bar">
+                    <input type="text" id="header-search-input" placeholder="Tìm kiếm..."> 
+                    <button class="search-btn" aria-label="Tìm kiếm">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+
+                <div class="theme-switcher">
+                    <label class="switch">
+                        <input type="checkbox" id="theme-toggle">
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+                
+                <a href="#" class="nav-icon" aria-label="Tài khoản" id="account-icon-btn">
+                    <i class="fa-regular fa-user"></i>
+                </a>
+                
+                <a href="#" class="nav-icon" aria-label="Giỏ hàng" id="cart-icon">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span class="cart-count" id="cart-count-badge">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+    <div class="container page-container">
+        <main class="main-layout">
+            
+            <aside class="sidebar">
+                <h2><i class="fas fa-filter"></i> Bộ lọc sản phẩm</h2>
+                
+                <div class="filter-group">
+                    <h3>Danh mục</h3>
+                    <div id="category-filters">
+                        <!-- JS Tự động chèn -->
+                    </div>
+                </div>
+                
+                <div class="filter-group">
+                    <h3>Lọc theo giá</h3>
+                    <div class="price-filter-inputs">
+                        <input type="text" id="min-price" placeholder="Từ 0 ₫" inputmode="numeric">
+                        <span>-</span>
+                        <input type="text" id="max-price" placeholder="Đến..." inputmode="numeric">
+                    </div>
+                </div>
+
+            </aside>
+
+            <section class="main-content">
+                <h2 class="section-title">Danh sách sản phẩm</h2>
+                <div id="product-grid" class="product-grid">
+                    <!-- JS Tự động chèn -->
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Modal Sản Phẩm -->
+    <div id="product-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" id="close-modal-btn">&times;</span>
+            <div id="modal-body">
+                <!-- JS Tự động chèn -->
+            </div>
+        </div>
+    </div>
+    
+    <!-- Lớp phủ Giỏ Hàng -->
+    <div id="cart-overlay" class="cart-overlay"></div>
+
+    <!-- Ngăn kéo Giỏ Hàng -->
+    <div id="cart-drawer" class="cart-drawer">
+        <div class="cart-header">
+            <h2>Giỏ hàng của bạn</h2>
+            <button class="close-cart-btn" id="close-cart-btn">&times;</button>
+        </div>
+        
+        <div id="cart-items" class="cart-items-list">
+            <!-- JS Tự động chèn -->
+        </div>
+        
+        <div class="cart-total">
+            <span>Tổng cộng:</span>
+            <span id="cart-total-price">0 ₫</span>
+        </div>
+        
+        <form id="checkout-form" class="checkout-form">
+            <h2>Thông tin giao hàng</h2>
+            <div class="form-group">
+                <label for="phone">Số điện thoại</label>
+                <input type="tel" id="phone" placeholder="Nhập số điện thoại" required>
+            </div>
+            <div class="form-group">
+                <label for="address">Địa chỉ nhận hàng</label>
+                <textarea id="address" rows="3" placeholder="Nhập địa chỉ chi tiết" required></textarea>
+            </div>
+            
+            <h2>Phương thức thanh toán</h2>
+            <div class="payment-options">
+                <label class="payment-option">
+                    <input type="radio" name="payment" value="cod" checked>
+                    <i class="fas fa-truck"></i> Thanh toán khi nhận hàng (COD)
+                </label>
+                <label class="payment-option">
+                    <input type="radio" name="payment" value="bank">
+                    <i class="fas fa-credit-card"></i> Chuyển khoản ngân hàng
+                </label>
+            </div>
+            
+            <button type="submit" class="btn-checkout">Hoàn tất đặt hàng</button>
+        </form>
+    </div>
+
+    <!-- Modal Chính Sách (Policy) -->
+    <div id="policy-modal" class="modal">
+        <div class="policy-modal-content">
+            <span id="close-policy-btn" class="close-modal">&times;</span>
+            
+            <h2 id="policy-modal-title">Tiêu đề chính sách</h2>
+            
+            <div class="policy-content-container" id="policy-modal-body">
+                <!-- JS Tự động chèn -->
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal Tài Khoản (Account) -->
+    <div id="account-modal" class="modal">
+        <div class="account-modal-content">
+            <span id="close-account-btn" class="close-modal">&times;</span>
+            <!-- JS sẽ chèn nội dung 'login', 'register', 'history'... vào đây -->
+            <div id="account-modal-body"></div>
+        </div>
+    </div>
+
+    <!-- ============================================== -->
+    <!-- SVG Filter cho hiệu ứng tan chảy (distortion)  -->
+    <!-- (Đây là chìa khóa cho hiệu ứng mới) -->
+    <!-- ============================================== -->
+    <svg xmlns="http://www.w3.org/2000/svg" version="1.1" class="svg-filters">
+        <defs>
+            <filter id="filter-goo">
+                <!-- feTurbulence tạo ra nhiễu hạt (noise) -->
+                <feTurbulence type="fractalNoise" baseFrequency="0.01 0.01" numOctaves="1" result="warp" />
+                <!-- 
+                    feDisplacementMap dùng noise đó để làm biến dạng ảnh.
+                    'scale' là cường độ. Chúng ta sẽ animate nó từ 0 -> 100 -> 0.
+                -->
+                <feDisplacementMap xChannelSelector="R" yChannelSelector="G" scale="0" in="SourceGraphic" in2="warp">
+                    <!-- SMIL animation (sẽ được kích hoạt bằng JS) -->
+                    <animate id="filter-anim" attributeName="scale" values="0; 100; 0" dur="0.6s" begin="indefinite" />
+                </feDisplacementMap>
+            </filter>
+        </defs>
+    </svg>
+    
+    <!-- Link tới file JS bên ngoài -->
+    <script src="js/app.js"></script>
+    
+</body>
+
+<footer class="site-footer">
+    <div class="footer-container">
+        
+        <div class="footer-column">
+            <h4>VỀ HẢI ĐĂNG SHOP</h4>
+            <p><i class="fas fa-map-marker-alt"></i> Địa chỉ: 123 Đường ABC, Phường X, Quận Y, TP. Hồ Chí Minh</p>
+            <p><i class="fas fa-phone-alt"></i> Điện thoại: <a href="tel:0838260205">0838.260.205</a></p>
+            <p><i class="fas fa-envelope"></i> Email: <a href="mailto:support@haidangshop.com">support@haidangshop.com</a></p>
+            <p>Giờ làm việc: 8:00 - 21:00 (T2 - CN)</p>
+        </div>
+
+      <div class="footer-column">
+        <h4>CHĂM SÓC KHÁCH HÀNG</h4>
+        <ul>
+            <li><a href="#" class="policy-link" data-policy="help">Trung tâm trợ giúp</a></li>
+            <li><a href="#" class="policy-link" data-policy="shipping">Chính sách vận chuyển</a></li>
+            <li><a href="#" class="policy-link" data-policy="returns">Chính sách đổi trả</a></li>
+            <li><a href="#" class="policy-link" data-policy="privacy">Chính sách bảo mật</a></li>
+            <li><a href="#" class="policy-link" data-policy="size">Hướng dẫn chọn size</a></li>
+        </ul>
+      </div>
+
+        <div class="footer-column">
+            <h4>TÀI KHOẢN CỦA TÔI</h4>
+            <ul>
+                <li><a href="#" class="auth-link" data-auth-link="login">Đăng nhập</a></li>
+                <li><a href="#" class="auth-link" data-auth-link="register">Đăng ký</a></li>
+                <li><a href="#" class="auth-link" data-auth-link="history">Lịch sử đơn hàng</a></li>
+                <li><a href="#" class="auth-link" data-auth-link="track">Theo dõi đơn hàng</a></li>
+                <li><a href="#" class="auth-link" data-auth-link="vouchers">Mã ưu đãi</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-column">
+            <h4>KẾT NỐI VỚI CHÚNG TÔI</h4>
+            <div class="footer-socials">
+                <a href="#" aria-label="Facebook" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" aria-label="Instagram" title="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" aria-label="YouTube" title="YouTube"><i class="fab fa-youtube"></i></a>
+                <a href="#" aria-label="Tiktok" title="Tiktok"><i class="fab fa-tiktok"></i></a>
+            </div>
+
+            <h4 style="margin-top: 25px;">PHƯƠNG THỨC THANH TOÁN</h4>
+            <div class="footer-payment-icons">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/a/a4/Visa_Inc._logo.svg" alt="Visa">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/b/b7/MasterCard_Logo.svg" alt="Mastercard">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/b/b0/Logo-JCB.svg" alt="JCB">
+                <img src="https://upload.wikimedia.org/wikipedia/vi/f/fe/MoMo_Logo.png" alt="Momo">
+                <span>COD</span>
+            </div>
+        </div>
+
+    </div>
+    
+    <div class="footer-bottom">
+        <p>© 2025 Hải Đăng Shop. Đã đăng ký bản quyền.</p>
+        <div class="footer-badges">
+            <img src="https://images.dmca.com/Badges/dmca_protected_sml_120l.png?ID=c5f5952e-5a0e-430c-a6c3-1f1f503f8e02" alt="DMCA Protected">
+            <img src="http://online.gov.vn/Content/EndUser/LogoCCDVS/logoSaleNoti.png" alt="Đã Thông Báo Bộ Công Thương">
+        </div>
+    </div>
+</footer>
+</html>
+

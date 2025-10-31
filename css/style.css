@@ -1,0 +1,1547 @@
+/* --- Google Font Import --- */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap');
+
+/* --- Bài 1.2: Biến CSS - Phong cách Canifa --- */
+:root {
+    --primary-color: #e5001a; /* Màu đỏ đặc trưng của Canifa */
+    --primary-hover: #c40016;
+    --text-color: #333333;
+    --text-color-light: #777777;
+    --bg-color: #ffffff;
+    --card-bg: #ffffff;
+    --border-color: #eeeeee;
+    --shadow-color: rgba(0, 0, 0, 0.08);
+    --font-family: 'Roboto', sans-serif; /* Font chữ giống Canifa */
+    --blue-color: #007bff; /* Màu cho chữ NEW */
+}
+
+body.dark-mode {
+    --primary-color: #ff4d61;
+    --primary-hover: #e5001a;
+    --text-color: #f1f3f5;
+    --text-color-light: #adb5bd;
+    --bg-color: #121212;
+    --card-bg: #1e1e1e;
+    --border-color: #333333;
+    --shadow-color: rgba(255, 255, 255, 0.05);
+    --blue-color: #4dabf7;
+}
+
+/* --- Cài đặt cơ bản --- */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+.svg-filters {
+    position: absolute;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+    left: -9999px;
+}   
+body {
+    font-family: var(--font-family);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: background-color 0.3s, color 0.3s;
+    line-height: 1.5;
+    position: relative; /* Thêm để giỏ hàng hoạt động tốt */
+}
+
+.container {
+    max-width: 1320px; /* Rộng hơn cho giống Canifa */
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+/* === CSS HEADER MỚI (COOLMATE) === */
+.main-header {
+    background-color: var(--card-bg);
+    border-bottom: 1px solid var(--border-color);
+    padding: 20px 0;
+    position: sticky;
+    top: 0;
+    z-index: 990;
+    transition: background-color 0.3s, border-color 0.3s;
+}
+
+.main-header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Logo (Bên trái) */
+.header-logo a {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text-color);
+    text-decoration: none;
+    flex-shrink: 0; /* Không bị co lại */
+}
+body.dark-mode .header-logo a {
+    color: var(--primary-color); 
+}
+.header-logo a.active {
+    color: var(--primary-color);
+}
+
+
+/* Nav (Giữa) */
+.main-nav {
+    flex-grow: 1;
+    display: flex;
+    justify-content: center;
+}
+.main-nav ul {
+    display: flex;
+    list-style: none;
+    gap: 35px;
+}
+.main-nav a {
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: 700;
+    font-size: 1rem;
+    text-transform: uppercase;
+    position: relative;
+    transition: color 0.2s;
+    padding-bottom: 5px; /* Thêm padding cho gạch chân */
+}
+.main-nav a:hover {
+    color: var(--primary-color);
+}
+.main-nav a.nav-new {
+    color: var(--blue-color);
+}
+.main-nav a.nav-sale {
+    color: var(--primary-color);
+}
+.sale-tag {
+    position: absolute;
+    top: -15px;
+    right: -25px;
+    background: var(--primary-color);
+    color: white !important;
+    font-size: 0.7rem;
+    padding: 2px 4px;
+    border-radius: 3px;
+    font-weight: 700;
+}
+
+/* CSS CHO NAV ACTIVE */
+.main-nav a.active::after {
+    content: '';
+    display: block;
+    width: 100%;
+    height: 3px;
+    background-color: var(--primary-color);
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+}
+.main-nav a.nav-new.active::after {
+    background-color: var(--blue-color);
+}
+.main-nav a.active {
+    color: var(--text-color); /* Giữ màu gốc khi active */
+}
+.main-nav a.nav-new.active {
+    color: var(--blue-color);
+}
+.main-nav a.nav-sale.active {
+    color: var(--primary-color);
+}
+
+
+/* Actions (Bên phải) */
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-shrink: 0;
+}
+
+.header-search-bar {
+    position: relative;
+    width: 250px;
+}
+.header-search-bar input {
+    width: 100%;
+    padding: 10px 45px 10px 20px;
+    border-radius: 20px; /* Bo tròn */
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-size: 0.9rem;
+    transition: border-color 0.3s, background-color 0.3s;
+}
+.header-search-bar input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+.header-search-bar .search-btn {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    font-size: 1.1rem;
+    color: var(--text-color-light);
+    cursor: pointer;
+}
+
+/* Icons (Giữ nguyên style) */
+.nav-icon {
+    font-size: 1.5rem;
+    color: var(--text-color);
+    position: relative;
+    cursor: pointer;
+}
+.cart-count {
+    position: absolute;
+    top: -5px;
+    right: -10px;
+    background-color: var(--primary-color);
+    color: white;
+    font-size: 0.75rem;
+    font-weight: 700;
+    border-radius: 50%;
+    width: 18px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease;
+}
+.cart-count:empty {
+    display: none;
+}
+.cart-count.pulse {
+    transform: scale(1.3);
+}
+
+/* Nút Dark Mode (Giữ nguyên style) */
+.theme-switcher { display: flex; align-items: center; }
+.switch { position: relative; display: inline-block; width: 50px; height: 28px; }
+.switch input { display: none; }
+.slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #ccc; transition: .4s; border-radius: 28px; }
+.slider:before { position: absolute; content: ""; height: 20px; width: 20px; left: 4px; bottom: 4px; background-color: white; transition: .4s; border-radius: 50%; }
+input:checked + .slider { background-color: #333; }
+body.dark-mode input:checked + .slider { background-color: var(--primary-color); }
+input:checked + .slider:before { transform: translateX(22px); }
+
+
+/* --- Bố cục trang chính --- */
+.page-container {
+    padding-top: 30px;
+    padding-bottom: 30px;
+}
+
+/* --- Bài 1.1: Bố cục CSS Grid (Giữ nguyên) --- */
+.main-layout {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 30px;
+}
+
+/* --- Sidebar --- */
+.sidebar {
+    background-color: var(--card-bg);
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    align-self: start;
+    position: sticky;
+    top: 100px; 
+}
+.sidebar h2 {
+    font-size: 1.25rem;
+    margin-bottom: 20px;
+}
+.sidebar h3 {
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+}
+.filter-group { margin-bottom: 25px; }
+/* Đã xóa #search-box khỏi sidebar, không cần style nữa */
+#category-filters div { display: flex; flex-direction: column; gap: 10px; }
+.category-item { display: block; cursor: pointer; color: var(--text-color-light); }
+.category-item:hover { color: var(--text-color); }
+.category-item input { margin-right: 8px; }
+
+/* --- Nội dung chính --- */
+.main-content .section-title {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+}
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 25px 20px;
+}
+
+/* --- Bài 1.3: Thẻ sản phẩm (Giữ nguyên) --- */
+.product-card {
+    background-color: var(--card-bg);
+    cursor: pointer;
+    transition: box-shadow 0.3s ease;
+    border-radius: 4px; 
+}
+.product-card:hover {
+    box-shadow: 0 8px 20px var(--shadow-color);
+}
+.product-image-container {
+    position: relative;
+    overflow: hidden;
+}
+.product-card img {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+}
+.product-card:hover img {
+    transform: scale(1.05);
+}
+.discount-tag {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background-color: var(--primary-color);
+    color: white;
+    padding: 3px 8px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    border-radius: 4px;
+}
+.product-card-info {
+    padding: 15px 10px;
+}
+.product-colors {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 10px;
+    height: 16px; 
+}
+.color-swatch {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 1px solid var(--border-color);
+}
+.product-card-info h3 {
+    font-size: 1rem;
+    font-weight: 400; 
+    margin-bottom: 8px;
+    color: var(--text-color);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    min-height: 40px; 
+}
+.price-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.price-container .new-price {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+.price-container .old-price {
+    font-size: 0.9rem;
+    color: var(--text-color-light);
+    text-decoration: line-through;
+}
+
+/* --- Bài 3.1: Modal --- */
+.modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0, 0, 0, 0.6); align-items: center; justify-content: center; }
+.modal.show { display: flex; }
+.modal-content { background-color: var(--card-bg); margin: auto; padding: 30px; border-radius: 10px; max-width: 800px; width: 90%; position: relative; box-shadow: 0 10px 30px rgba(0,0,0,0.2); animation: fadeIn 0.3s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+@keyframes slideInDown { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: translateY(0); } }
+.close-modal { color: #aaa; position: absolute; top: 15px; right: 25px; font-size: 28px; font-weight: bold; cursor: pointer; }
+.close-modal:hover, .close-modal:focus { color: var(--text-color); }
+.modal-body-content { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; }
+
+/* CSS CHO HIỆU ỨNG ZOOM ẢNH MODAL */
+.modal-image-wrapper {
+    overflow: hidden; 
+    border-radius: 8px;
+    
+}
+.modal-image-wrapper img {
+    width: 100%;
+    display: block;
+    border-radius: 8px; 
+    transition: transform 0.4s ease-in-out; 
+}
+.modal-image-wrapper img:hover {
+    transform: scale(1.15); 
+}
+
+.modal-info h2 { font-size: 2rem; color: var(--primary-color); margin-bottom: 15px; }
+.modal-info .price { font-size: 1.5rem; font-weight: bold; margin-bottom: 15px; }
+.modal-info .description { font-size: 1rem; line-height: 1.7; margin-bottom: 20px; }
+.add-to-cart-btn { 
+    display: inline-block; 
+    background-color: var(--primary-color); 
+    color: white; 
+    padding: 12px 25px; 
+    border: none; 
+    border-radius: 5px; 
+    text-decoration: none; 
+    font-size: 1.1rem; 
+    font-weight: bold; 
+    cursor: pointer; 
+    transition: background-color 0.3s; 
+    min-width: 180px; /* Thêm độ rộng tối thiểu */
+    text-align: center; /* Căn giữa nội dung */
+}
+.add-to-cart-btn:hover { background-color: var(--primary-hover); }
+
+/* CSS: Tùy chọn Size/Màu trong Modal */
+.modal-options-group {
+    margin-bottom: 20px;
+}
+.modal-options-group h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: var(--text-color);
+}
+.modal-options-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.modal-options-list input[type="radio"] {
+    display: none; 
+}
+
+/* Style cho nút Kích cỡ */
+.size-option {
+    display: inline-block;
+    padding: 8px 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: border-color 0.2s, background-color 0.2s, color 0.2s;
+}
+.modal-options-list input[type="radio"]:checked + .size-option {
+    border-color: var(--primary-color);
+    background-color: var(--primary-color);
+    color: white;
+}
+body.dark-mode .modal-options-list input[type="radio"]:checked + .size-option {
+    color: #121212; 
+}
+
+/* Style cho nút Màu sắc (Ô vuông + text) */
+.color-option-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: border-color 0.2s, background-color 0.2s, color 0.2s;
+}
+.color-option-swatch {
+    width: 24px;    
+    height: 24px;
+    border-radius: 4px; 
+    border: 1px solid rgba(0,0,0,0.1); 
+    flex-shrink: 0; 
+}
+.modal-options-list input[type="radio"]:checked + .color-option-box {
+    border-color: var(--primary-color);
+    background-color: var(--primary-color);
+    color: white;
+}
+.modal-options-list input[type="radio"]:checked + .color-option-box .color-option-swatch {
+    border-color: rgba(255,255,255,0.5); 
+}
+body.dark-mode .modal-options-list input[type="radio"]:checked + .color-option-box {
+    color: #121212; 
+}
+
+/* Thông báo lỗi trong Modal */
+.modal-error-msg {
+    color: var(--primary-color);
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-bottom: 15px;
+    display: none; 
+}
+
+
+/* --- Responsive --- */
+@media (max-width: 992px) {
+    .main-nav, .header-search-bar {
+        display: none;
+    }
+    .main-header .container {
+        justify-content: space-between;
+    }
+    .main-layout { grid-template-columns: 220px 1fr; }
+    .product-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+}
+
+@media (max-width: 768px) {
+    .main-layout { grid-template-columns: 1fr; }
+    .sidebar { position: static; margin-bottom: 20px; }
+    .modal-body-content { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 576px) {
+    .header-logo a { font-size: 1.5rem; }
+    .header-right { gap: 10px; }
+    .nav-icon { font-size: 1.25rem; }
+    .product-grid { grid-template-columns: repeat(2, 1fr); gap: 15px 10px; }
+    .product-card img { height: 240px; }
+    .product-card-info h3 { font-size: 0.9rem; min-height: 36px; }
+    .price-container .new-price { font-size: 1rem; }
+    .price-container .old-price { font-size: 0.8rem; }
+}
+
+/* --- CSS CHO BỘ LỌC GIÁ --- */
+.price-filter-inputs {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+}
+.price-filter-inputs input[type="text"] {
+    width: 100%; 
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-size: 0.9rem;
+}
+.price-filter-inputs span {
+    font-weight: 700;
+    color: var(--text-color-light);
+}
+
+
+/* === CSS CHO GIỎ HÀNG (Giữ nguyên) === */
+
+.cart-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    z-index: 1040;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+.cart-overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.cart-drawer {
+    position: fixed;
+    top: 0;
+    right: -100%; 
+    width: 420px;
+    max-width: 90%;
+    height: 100vh;
+    background-color: var(--card-bg);
+    box-shadow: -5px 0 20px rgba(0,0,0,0.15);
+    z-index: 1050;
+    transition: right 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    display: flex;
+    flex-direction: column;
+}
+.cart-drawer.open {
+    right: 0;
+}
+
+.cart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    border-bottom: 1px solid var(--border-color);
+}
+.cart-header h2 {
+    color: var(--text-color);
+    font-size: 1.4rem;
+}
+.close-cart-btn {
+    background: none;
+    border: none;
+    font-size: 2rem;
+    color: var(--text-color-light);
+    cursor: pointer;
+    transition: color 0.2s;
+}
+.close-cart-btn:hover {
+    color: var(--primary-color);
+}
+
+.cart-items-list {
+    flex-grow: 1;
+    overflow-y: auto;
+    padding: 20px;
+}
+.cart-empty-msg {
+    text-align: center;
+    color: var(--text-color-light);
+    padding-top: 40px;
+}
+
+.cart-item {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border-color);
+}
+.cart-item img {
+    width: 80px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+.cart-item-info {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+.cart-item-info h4 {
+    font-size: 1rem;
+    font-weight: 500;
+    margin-bottom: 5px; 
+}
+.cart-item-variant {
+    font-size: 0.85rem;
+    color: var(--text-color-light);
+    margin-bottom: 8px;
+}
+.cart-item-price {
+    font-size: 0.9rem;
+    color: var(--text-color-light);
+    margin-bottom: 10px;
+}
+.cart-item-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.quantity-control {
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+}
+.quantity-btn {
+    background: none;
+    border: none;
+    padding: 5px 10px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    color: var(--text-color);
+}
+.quantity-btn:hover {
+    color: var(--primary-color);
+}
+.quantity-input {
+    width: 30px;
+    text-align: center;
+    border: none;
+    font-size: 1rem;
+    font-weight: 700;
+    background: none;
+    color: var(--text-color);
+    -moz-appearance: textfield;
+}
+.quantity-input::-webkit-outer-spin-button,
+.quantity-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.cart-item-remove {
+    background: none;
+    border: none;
+    color: var(--text-color-light);
+    font-size: 1.1rem;
+    cursor: pointer;
+}
+.cart-item-remove:hover {
+    color: var(--primary-color);
+}
+
+.cart-total {
+    padding: 20px;
+    border-top: 2px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+#cart-total-price {
+    color: var(--primary-color);
+}
+
+/* Form Thanh toán */
+.checkout-form {
+    padding: 0 20px 20px 20px; 
+    border-top: 1px solid var(--border-color);
+    background-color: var(--bg-color);
+    overflow-y: auto;
+}
+.checkout-form h2 {
+    font-size: 1.2rem;
+    margin: 20px 0 15px 0;
+}
+.form-group {
+    margin-bottom: 15px;
+}
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-family);
+    font-size: 1rem;
+}
+.form-group textarea {
+    resize: vertical;
+}
+
+.payment-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.payment-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    cursor: pointer;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+.payment-option:hover {
+    border-color: var(--primary-color);
+}
+.payment-option input:checked + .fas {
+    color: var(--primary-color);
+}
+.payment-option input {
+    accent-color: var(--primary-color);
+}
+
+.btn-checkout {
+    width: 100%;
+    padding: 15px;
+    margin-top: 20px;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+.btn-checkout:hover {
+    background-color: var(--primary-hover);
+}
+/* =======================
+    CSS CHO FOOTER
+   ======================== */
+
+.site-footer {
+    /* Sử dụng biến màu từ CSS của bạn */
+    background-color: var(--card-bg); /* Đổi biến này để nhất quán */
+    color: var(--text-color-light); /* Đổi biến này */
+    padding: 50px 0 20px 0;
+    margin-top: 40px; /* Tạo khoảng cách với nội dung bên trên */
+    border-top: 1px solid var(--border-color);
+    font-size: 0.9rem; /* Cỡ chữ cơ bản cho footer */
+}
+
+.footer-container {
+    width: 90%;
+    max-width: 1200px; /* Giữ cho footer không quá rộng */
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap; /* Tự động xuống hàng trên màn hình nhỏ */
+    justify-content: space-between;
+    gap: 30px; /* Khoảng cách giữa các cột */
+}
+
+.footer-column {
+    flex: 1; /* Các cột tự chia đều không gian */
+    min-width: 220px; /* Độ rộng tối thiểu, giúp tự động wrap */
+}
+
+.footer-column h4 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+    color: var(--text-color); /* Tiêu đề đậm màu hơn */
+    text-transform: uppercase; /* Giống ảnh mẫu */
+}
+
+/* Định dạng cho danh sách link */
+.footer-column ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-column li {
+    margin-bottom: 12px;
+}
+
+.footer-column a {
+    color: var(--text-color-light);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer-column a:hover {
+    color: var(--primary-color); /* Đổi màu khi hover */
+    text-decoration: underline;
+}
+
+/* Định dạng cho thông tin liên hệ */
+.footer-column p {
+    margin-bottom: 12px;
+    line-height: 1.6;
+}
+.footer-column p i {
+    width: 20px;
+    margin-right: 8px;
+    color: var(--primary-color); /* Icon có màu chủ đạo */
+}
+
+/* Định dạng cho icon mạng xã hội */
+.footer-socials {
+    display: flex;
+    gap: 15px;
+}
+
+.footer-socials a {
+    font-size: 1.5rem; /* Icon to, rõ ràng */
+    color: var(--text-color-light);
+}
+.footer-socials a:hover {
+    color: var(--primary-color);
+    text-decoration: none; /* Không gạch chân icon */
+}
+
+/* Định dạng cho logo thanh toán */
+.footer-payment-icons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+}
+.footer-payment-icons img {
+    height: 24px; /* Đồng bộ chiều cao */
+    opacity: 0.8;
+    background-color: white; /* Thêm nền trắng cho logo (như Momo, JCB) */
+    border-radius: 4px;
+    padding: 2px;
+}
+.footer-payment-icons span {
+    /* Style cho chữ "COD" */
+    font-weight: bold;
+    font-size: 0.9rem;
+    padding: 4px 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+}
+
+/* Dòng copyright cuối cùng */
+.footer-bottom {
+    width: 90%;
+    max-width: 1200px;
+    margin: 40px auto 0 auto;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-color);
+    
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap; /* Xuống hàng trên mobile */
+    gap: 15px;
+
+    font-size: 0.85rem;
+    color: var(--text-color-light);
+}
+
+.footer-badges {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+.footer-badges img {
+    height: 35px;
+}
+
+/* Điều chỉnh cho màn hình nhỏ */
+@media (max-width: 768px) {
+    .footer-bottom {
+        justify-content: center;
+        text-align: center;
+    }
+}
+
+/* =======================
+   CSS CHO POLICY MODAL (MỚI)
+   ======================== */
+
+/* Lớp phủ cho modal chính sách */
+/* Dùng chung .modal-overlay với modal sản phẩm nếu muốn, nhưng tách riêng để dễ quản lý */
+#policy-modal {
+    display: none; /* Ẩn ban đầu */
+    position: fixed;
+    z-index: 1001; /* Phải cao hơn z-index của header và modal sản phẩm */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto; 
+    background-color: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    animation: fadeIn 0.3s ease;
+}
+
+#policy-modal.show {
+    display: block;
+}
+
+/* Nội dung modal */
+.policy-modal-content {
+    background-color: var(--card-bg);
+    color: var(--text-color);
+    margin: 5% auto; /* Canh giữa và cách top 5% */
+    padding: 30px;
+    border: 1px solid var(--border-color);
+    width: 90%;
+    max-width: 800px; /* Rộng hơn modal sản phẩm */
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    position: relative;
+    animation: slideInDown 0.4s ease-out;
+}
+
+/* Nút đóng (dùng chung style với modal sản phẩm) */
+#close-policy-btn {
+    color: var(--text-color-light);
+    position: absolute;
+    top: 15px;
+    right: 25px;
+    font-size: 2.5rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+#close-policy-btn:hover,
+#close-policy-btn:focus {
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+/* Tiêu đề modal */
+#policy-modal-title {
+    color: var(--text-color);
+    font-size: 1.8rem;
+    margin-top: 0;
+    margin-bottom: 20px;
+    border-bottom: 2px solid var(--primary-color);
+    padding-bottom: 10px;
+}
+
+/* Vùng chứa nội dung văn bản */
+.policy-content-container {
+    max-height: 65vh; /* Chiều cao tối đa, tự động có thanh cuộn */
+    overflow-y: auto;
+    line-height: 1.7;
+    padding-right: 15px; /* Tạo khoảng cách cho thanh cuộn */
+}
+
+/* Định dạng nội dung bên trong */
+.policy-content-container h3 {
+    font-size: 1.3rem;
+    color: var(--text-color);
+    margin-top: 25px;
+    margin-bottom: 10px;
+}
+
+/* Thêm H4 cho câu hỏi FAQ */
+.policy-content-container h4 {
+    font-size: 1.1rem;
+    color: var(--text-color);
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+.policy-content-container p {
+    margin-bottom: 15px;
+    color: var(--text-color-light);
+}
+/* CSS cho p strong */
+.policy-content-container p strong {
+    color: var(--text-color);
+}
+
+
+.policy-content-container ul,
+.policy-content-container ol {
+    margin-left: 20px;
+    margin-bottom: 15px;
+    color: var(--text-color-light);
+}
+
+.policy-content-container li {
+    margin-bottom: 8px;
+}
+/* CSS cho li strong */
+.policy-content-container li strong {
+    color: var(--text-color);
+}
+
+
+/* CSS cho bảng size */
+.policy-content-container .size-table-wrapper {
+    overflow-x: auto; /* Giúp bảng responsive trên mobile */
+    margin-top: 20px;
+}
+
+.policy-content-container table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+.policy-content-container th,
+.policy-content-container td {
+    border: 1px solid var(--border-color);
+    padding: 10px 12px;
+    text-align: center;
+}
+
+.policy-content-container th {
+    background-color: var(--bg-color); /* Sửa lại biến */
+    color: var(--text-color);
+    font-weight: 600;
+}
+body.dark-mode .policy-content-container th {
+     background-color: #333;
+}
+
+.policy-content-container tr:nth-child(even) {
+    background-color: var(--bg-color); /* Sửa lại biến */
+}
+body.dark-mode .policy-content-container tr:nth-child(even) {
+     background-color: #2a2a2a;
+}
+
+
+/* =============================
+   MỚI: CSS CHO MODAL TÀI KHOẢN
+   ============================= */
+#account-modal {
+    z-index: 1002; /* Cao hơn policy modal một chút */
+}
+
+.account-modal-content {
+    background-color: var(--card-bg);
+    color: var(--text-color);
+    margin: 5% auto;
+    padding: 0; /* Xóa padding để body toàn màn hình */
+    border: 1px solid var(--border-color);
+    width: 90%;
+    max-width: 500px; /* Form không cần quá rộng */
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    position: relative;
+    animation: slideInDown 0.4s ease-out;
+    overflow: hidden; /* Ẩn các góc tròn */
+}
+
+#close-account-btn {
+    z-index: 10;
+}
+
+#account-modal-body {
+    padding: 30px 40px;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+/* Tiêu đề chung cho các form */
+.auth-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--text-color);
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+/* Lợi ích đăng ký */
+.register-benefits {
+    background-color: var(--bg-color);
+    border: 1px dashed var(--border-color);
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+.register-benefits p {
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+.register-benefits ul {
+    list-style-type: none;
+    padding-left: 0;
+}
+.register-benefits li {
+    position: relative;
+    padding-left: 25px;
+    margin-bottom: 8px;
+    color: var(--text-color-light);
+    font-size: 0.9rem;
+}
+.register-benefits li::before {
+    content: '\f00c'; /* Check icon */
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    color: var(--primary-color);
+    position: absolute;
+    left: 0;
+    top: 2px;
+}
+
+/* Form chung (Tái sử dụng .form-group từ giỏ hàng) */
+.auth-form .form-group label {
+    font-weight: 700;
+    font-size: 1rem;
+}
+
+/* Nút Submit chính */
+.auth-submit-btn {
+    width: 100%;
+    padding: 15px;
+    margin-top: 10px; /* Giảm margin so với .btn-checkout */
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+.auth-submit-btn:hover {
+    background-color: var(--primary-hover);
+}
+
+/* Link phụ (Quên MK) */
+.auth-links {
+    text-align: right;
+    margin-top: 10px;
+}
+.auth-links a {
+    font-size: 0.9rem;
+    color: var(--text-color-light);
+    text-decoration: none;
+}
+.auth-links a:hover {
+    color: var(--primary-color);
+    text-decoration: underline;
+}
+
+/* Dải phân cách "Hoặc" */
+.auth-separator {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    margin: 25px 0;
+    color: var(--text-color-light);
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+.auth-separator::before,
+.auth-separator::after {
+    content: '';
+    flex: 1;
+    border-bottom: 1px solid var(--border-color);
+}
+.auth-separator:not(:empty)::before {
+    margin-right: .5em;
+}
+.auth-separator:not(:empty)::after {
+    margin-left: .5em;
+}
+
+/* Nút Đăng nhập Mạng xã hội */
+.social-login-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.social-login-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: 500;
+    border: 1px solid var(--border-color);
+    transition: background-color 0.2s, border-color 0.2s;
+}
+.social-login-btn i {
+    font-size: 1.2rem;
+}
+.social-login-btn.google {
+    color: #4285F4;
+}
+.social-login-btn.google:hover {
+    background-color: #f8f9fa;
+    border-color: #4285F4;
+}
+.social-login-btn.facebook {
+    color: #1877F2;
+}
+.social-login-btn.facebook:hover {
+    background-color: #f8f9fa;
+    border-color: #1877F2;
+}
+body.dark-mode .social-login-btn:hover {
+    background-color: #333;
+}
+
+
+/* Link chuyển đổi (Đăng nhập / Đăng ký) */
+.auth-switch-link {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 1rem;
+    color: var(--text-color-light);
+}
+.auth-switch-link a {
+    color: var(--primary-color);
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+}
+.auth-switch-link a:hover {
+    text-decoration: underline;
+}
+
+/* Checkbox điều khoản */
+.terms-group {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 15px;
+}
+.terms-group input {
+    margin-top: 4px;
+    flex-shrink: 0;
+    accent-color: var(--primary-color);
+}
+.terms-group label {
+    font-size: 0.9rem;
+    color: var(--text-color-light);
+}
+.terms-group label a {
+    color: var(--text-color);
+    font-weight: 500;
+    text-decoration: none;
+}
+.terms-group label a:hover {
+    text-decoration: underline;
+    color: var(--primary-color);
+}
+
+/* Trạng thái trống (Empty state) */
+.empty-state {
+    text-align: center;
+    padding: 30px 0;
+}
+.empty-state p {
+    color: var(--text-color-light);
+    margin-bottom: 20px;
+}
+/* Nút bấm (Tái sử dụng .auth-submit-btn) */
+
+
+/* Lịch sử đơn hàng */
+.order-history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+.order-item {
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 15px;
+    transition: box-shadow 0.2s;
+}
+.order-item:hover {
+    box-shadow: 0 4px 10px var(--shadow-color);
+}
+.order-item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+.order-item-header .order-id {
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--primary-color);
+}
+.order-item-header .order-status {
+    font-size: 0.9rem;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 5px;
+    color: white;
+}
+.order-item-header .order-status.delivered { background-color: #28a745; }
+.order-item-header .order-status.processing { background-color: #ffc107; color: #333; }
+.order-item-header .order-status.cancelled { background-color: #dc3545; }
+
+.order-item-body {
+    font-size: 0.9rem;
+    color: var(--text-color-light);
+}
+.order-item-body p {
+    margin-bottom: 5px;
+}
+.order-item-body strong {
+    color: var(--text-color);
+}
+.order-item-footer {
+    margin-top: 15px;
+    text-align: right;
+}
+.order-item-footer .btn-view-detail {
+    background-color: var(--card-bg);
+    border: 1px solid var(--primary-color);
+    color: var(--primary-color);
+    padding: 8px 15px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: background-color 0.2s, color 0.2s;
+}
+.order-item-footer .btn-view-detail:hover {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+/* Ví Voucher */
+.voucher-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+.voucher-item {
+    display: flex;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: var(--bg-color);
+}
+.voucher-icon {
+    flex-shrink: 0;
+    width: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--primary-color);
+    color: white;
+    font-size: 2.5rem;
+    border-right: 2px dashed var(--card-bg);
+}
+.voucher-details {
+    padding: 15px;
+    flex-grow: 1;
+}
+.voucher-details h4 {
+    font-size: 1.1rem;
+    color: var(--text-color);
+    font-weight: 700;
+}
+.voucher-details p {
+    font-size: 0.9rem;
+    color: var(--text-color-light);
+    margin-bottom: 5px;
+}
+.voucher-actions {
+    margin-top: 10px;
+}
+.voucher-actions .btn-copy-code {
+    background: none;
+    border: 1px solid var(--primary-color);
+    color: var(--primary-color);
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+.voucher-actions .btn-copy-code:hover {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+/* Theo dõi đơn hàng */
+#track-result-placeholder p {
+    color: var(--text-color-light);
+    margin-bottom: 15px;
+}
+.tracking-result-container {
+    margin-top: 25px;
+    border-top: 1px solid var(--border-color);
+    padding-top: 20px;
+}
+.tracking-result-container h4 {
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+}
+.tracking-result-container p {
+    font-size: 1rem;
+    margin-bottom: 8px;
+}
+.tracking-result-container p strong {
+    color: var(--text-color);
+}
+.tracking-timeline {
+    list-style: none;
+    padding-left: 15px;
+    margin-top: 15px;
+    border-left: 2px solid var(--primary-color);
+}
+.tracking-timeline li {
+    position: relative;
+    padding-bottom: 15px;
+    padding-left: 20px;
+    color: var(--text-color-light);
+}
+.tracking-timeline li::before {
+    content: '';
+    position: absolute;
+    left: -10px;
+    top: 5px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background-color: var(--bg-color);
+    border: 3px solid var(--primary-color);
+}
+.tracking-timeline li.completed {
+    color: var(--text-color);
+}
+.tracking-timeline li.completed::before {
+    background-color: var(--primary-color);
+}
+.tracking-timeline li:last-child {
+    padding-bottom: 0;
+}
+
+
+/* =============================
+   MỚI: CSS CHO HIỆU ỨNG GIỎ HÀNG
+   ============================= */
+
+/* 1. Hình ảnh bay (Fly-to-cart image) */
+.fly-to-cart-img {
+    position: fixed;
+    z-index: 2000; /* Cao nhất */
+    object-fit: cover;
+    pointer-events: none; /* Không cho phép click vào ảnh */
+    
+    /* Trạng thái ban đầu (sẽ được set bằng JS) */
+    opacity: 1;
+    border-radius: 8px;
+
+    /* Hiệu ứng đường cong (arc) */
+    transition: all 0.7s cubic-bezier(0.5, -0.25, 0.75, 1.15); 
+    /* cubic-bezier(0.5, -0.25, 0.75, 1.15) 
+       - Tham số Y1 (-0.25): Bắt đầu bằng cách đi xuống một chút (tạo vòm)
+       - Tham số Y2 (1.15): Kết thúc bằng cách vọt lố (tạo độ nảy)
+    */
+}
+
+/* 2. Keyframe cho icon giỏ hàng "lắc" (shake) */
+@keyframes cart-icon-shake {
+    0%, 100% { transform: rotate(0); }
+    25% { transform: rotate(-15deg); }
+    50% { transform: rotate(15deg); }
+    75% { transform: rotate(-15deg); }
+}
+.cart-icon-shake {
+    animation: cart-icon-shake 0.4s ease;
+}
+
+/* 3. Nút "Thêm vào giỏ" (Trạng thái Loading) */
+.add-to-cart-btn.loading,
+.add-to-cart-btn.success {
+    pointer-events: none; /* Vô hiệu hóa nút khi đang load/success */
+    background-color: var(--primary-hover);
+}
+
+.add-to-cart-btn.success {
+    background-color: #28a745; /* Màu xanh lá thành công */
+}
+
+/* 4. Spinner (vòng xoay loading) */
+.add-to-cart-btn .spinner {
+    width: 1.2em;
+    height: 1.2em;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top-color: #ffffff;
+    border-radius: 50%;
+    display: inline-block;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
